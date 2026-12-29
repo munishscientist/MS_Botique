@@ -1,0 +1,23 @@
+services:
+  - type: web
+    name: ms-botique
+    runtime: python
+    region: singapore
+    plan: starter
+    buildCommand: pip install -r requirements.txt
+    startCommand: gunicorn --chdir backend app:app --bind 0.0.0.0:$PORT --workers 1 --threads 4
+    healthCheckPath: /api/health
+    autoDeploy: true
+    envVars:
+      - key: APP_ENV
+        value: production
+      - key: FLASK_SECRET_KEY
+        generateValue: true
+      - key: BOOKING_ADMIN_PASSWORD
+        sync: false
+      - key: MS_BOTIQUE_DATABASE
+        value: /var/data/ms_botique.sqlite3
+    disk:
+      name: ms-botique-data
+      mountPath: /var/data
+      sizeGB: 1

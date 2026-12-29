@@ -148,7 +148,11 @@ class StoreApiTests(unittest.TestCase):
         updated = self.client.put(
             "/api/admin/ms-botique/settings",
             json=settings,
-            headers=self.admin_headers(),
+            headers={
+                **self.admin_headers(),
+                "Origin": "https://localhost",
+                "X-Forwarded-Proto": "https",
+            },
         )
         self.assertEqual(updated.status_code, 200)
         self.assertEqual(updated.get_json()["settings"], settings)

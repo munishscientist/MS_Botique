@@ -22,6 +22,27 @@ Open [http://127.0.0.1:5000](http://127.0.0.1:5000) for the storefront and
 for the store admin. Keep both secrets server-side; never add them to source
 control. SQLite data is stored in `instance/ms_botique.sqlite3`.
 
+## Deploy on Render
+
+The repository includes a Render Blueprint in `render.yaml`. In Render, choose
+**New → Blueprint**, connect `munishscientist/MS_Botique`, and deploy the
+`main` branch. The Blueprint uses a Starter web service with a 1 GB persistent
+disk so catalogue and admin edits survive restarts. Render may require billing
+details for these paid resources.
+
+During setup, enter a strong, unique value for `BOOKING_ADMIN_PASSWORD`.
+Render generates `FLASK_SECRET_KEY`; neither secret is stored in this
+repository. After deployment, open the service URL shown by Render. The
+customer storefront is at `/`, and the admin portal is at
+`/ms-botique-admin.html`.
+
+To monitor availability with [UptimeRobot](https://uptimerobot.com/), create an
+HTTP(s) monitor for `https://YOUR-RENDER-SERVICE.onrender.com/api/health` and
+expect HTTP 200. This paid service is configured to stay on; UptimeRobot is an
+availability monitor, not a way to bypass Render's free-instance sleep limits.
+Free Render services cannot attach persistent disks, so they are not suitable
+for this SQLite-backed store.
+
 ## Store management
 
 The admin signs in with the server's `BOOKING_ADMIN_PASSWORD`. It can add,
