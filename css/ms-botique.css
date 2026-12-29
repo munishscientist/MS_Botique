@@ -1,15 +1,15 @@
 :root {
   color-scheme: light;
-  --paper: #f7f3ed;
-  --paper-deep: #eee7dc;
-  --white: #fffdfa;
-  --ink: #29261f;
-  --muted: #817a6e;
-  --line: #e6dfd4;
-  --rose: #ce766c;
-  --rose-light: #f3dfd8;
-  --sage: #8e9b7f;
-  --serif: "DM Serif Display", Georgia, serif;
+  --paper: #f7f7f0;
+  --paper-deep: #eceee4;
+  --white: #fffef9;
+  --ink: #20392d;
+  --muted: #68756c;
+  --line: #e0e6dc;
+  --rose: #c97b5e;
+  --rose-light: #f5e1d4;
+  --sage: #879b7e;
+  --serif: "Playfair Display", Georgia, serif;
   --sans: "DM Sans", Arial, sans-serif;
 }
 
@@ -385,4 +385,162 @@ h1, h2, h3, p { margin-top: 0; }
 
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { scroll-behavior: auto !important; transition-duration: 0.01ms !important; }
+}
+
+/* Fresh botanical storefront */
+.topline {
+  color: #f8f7ed;
+  background: #20392d;
+  font-size: 0.66rem;
+  letter-spacing: 0.09em;
+  text-transform: uppercase;
+}
+
+.topline a { color: #f1c979; }
+
+.site-header {
+  min-height: 82px;
+  border-bottom-color: rgb(32 57 45 / 10%);
+  background: rgb(247 247 240 / 94%);
+}
+
+.brand-mark { border: 2px solid #fffef9; box-shadow: 0 0 0 1px #dce1d5; }
+.brand-name { letter-spacing: -0.045em; }
+.brand-name small { color: #778477; }
+.main-nav { color: #53675a; font-weight: 600; }
+.main-nav a:hover, .text-link:hover, .section-link:hover, .site-footer a:hover { color: #bb694d; }
+.bag-button { font-weight: 600; }
+.bag-count { border-color: #c8d2c4; color: #20392d; }
+
+.hero {
+  position: relative;
+  isolation: isolate;
+  min-height: 620px;
+  color: #f8f7ed;
+  background: #20392d;
+}
+
+.hero::before {
+  position: absolute;
+  z-index: -1;
+  top: -240px;
+  left: 32%;
+  width: 590px;
+  height: 590px;
+  border: 1px solid rgb(248 247 237 / 10%);
+  border-radius: 50%;
+  box-shadow: 0 0 0 55px rgb(248 247 237 / 3%), 0 0 0 110px rgb(248 247 237 / 2%);
+  content: "";
+}
+
+.hero-copy { max-width: 610px; }
+.hero .eyebrow { color: #c8d4be; }
+.eyebrow-flower, .note-star { color: #f1c979; }
+.hero h1 {
+  max-width: 700px;
+  font-size: clamp(3.35rem, 5.3vw, 5.7rem);
+  letter-spacing: -0.055em;
+  line-height: 1.02;
+}
+
+.hero h1 em { color: #f1c979; }
+.hero-intro { max-width: 430px; color: #d3ddd1; }
+.hero .button-dark { color: #20392d; background: #f1c979; }
+.hero .button-dark:hover { background: #ffda8b; }
+.hero .text-link { color: #f8f7ed; }
+.hero-note, .hero-note strong { color: #d3ddd1; }
+.hero-art { padding: 0 1rem 1rem 0; }
+.hero-art::before { top: -1rem; right: 0; border: 1px solid rgb(241 201 121 / 68%); }
+.hero-art > img { border-radius: 180px 180px 12px 12px; box-shadow: 0 22px 55px rgb(0 0 0 / 16%); }
+.hero-sticker {
+  right: -1.05rem;
+  bottom: 1.5rem;
+  border: 0;
+  color: #20392d;
+  background: #f1c979;
+  box-shadow: 0 8px 26px rgb(32 57 45 / 22%);
+}
+.hero-caption { color: #e1e7d8; }
+
+.promise-row {
+  min-height: 76px;
+  color: #f8f7ed;
+  background: #2b4939;
+  font-weight: 500;
+}
+
+.promise-row span { color: #f1c979; }
+.section-wrap { padding-inline: clamp(1.5rem, 8vw, 8rem); }
+.shop-section { padding-top: clamp(4.5rem, 8vw, 7rem); }
+.eyebrow { color: #75816f; }
+.section-heading h2, .instagram-banner h2, .bag-heading h2 { letter-spacing: -0.045em; }
+.shop-tools { border-bottom-color: #d9e0d5; }
+.filter-button { border-radius: 999px; }
+.filter-button[aria-pressed="true"] { border-color: transparent; color: #f8f7ed; background: #20392d; }
+.search-field { padding-inline: 0.85rem; border: 1px solid #dfe5da; border-radius: 999px; background: #fffef9; }
+.search-field input { min-height: 40px; }
+.product-grid { gap: 1.5rem 1.15rem; }
+.product-image-wrap { border-radius: 10px; background: #e7eadf; }
+.product-image { transition: transform 550ms cubic-bezier(0.2, 0.75, 0.25, 1); }
+.product-card:hover .product-image { transform: scale(1.045); }
+.product-label { top: 0.8rem; left: 0.8rem; border-radius: 999px; color: #20392d; background: #f7f7f0; font-weight: 700; }
+.product-info { padding-top: 0.9rem; }
+.product-info h3 { font-size: 0.88rem; }
+.product-price { color: #20392d; }
+.add-to-bag { border-bottom-color: #c97b5e; color: #31503c; }
+.add-to-bag:hover { border-color: #20392d; color: #20392d; }
+
+.quote-band {
+  min-height: 290px;
+  color: #20392d;
+  background: #f1c979;
+}
+
+.quote-band::before, .quote-band::after { border-color: rgb(32 57 45 / 15%); }
+.quote-flower { color: #31503c; }
+.quote-band em { color: #8c4f3d; }
+.quote-caption { color: #66573e; }
+.journal-card { overflow: hidden; }
+.journal-image-link { border-radius: 10px; }
+.journal-card h3 { font-family: var(--serif); }
+.journal-category { color: #788674; }
+.instagram-banner {
+  border-color: #dbe3d7;
+  border-radius: 12px;
+  background: #e9eee4;
+}
+
+.instagram-mark { color: #f8f7ed; background: #20392d; }
+.instagram-banner .button-dark { color: #f8f7ed; background: #20392d; }
+.instagram-banner .button-dark:hover { background: #31503c; }
+.banner-scribble { color: #a2624c; }
+.site-footer { border-top-color: #dfe5dc; }
+.footer-brand .brand-mark { border: 0; }
+.bag-panel { background: #f7f7f0; }
+.bag-order-link { color: #f8f7ed; background: #20392d; }
+.bag-order-link:hover { background: #31503c; }
+
+@media (max-width: 680px) {
+  .topline { min-height: 33px; font-size: 0.52rem; letter-spacing: 0.045em; }
+  .site-header { min-height: 68px; }
+  .hero { gap: 1.8rem; padding: 3.1rem 1.2rem 3rem; }
+  .hero h1 { font-size: clamp(3rem, 11vw, 4.1rem); }
+  .hero-intro { color: #d3ddd1; }
+  .hero-art { width: calc(100% - 0.5rem); padding-right: 0.6rem; }
+  .hero-art > img { height: min(105vw, 400px); border-radius: 140px 140px 10px 10px; }
+  .hero-sticker { right: -0.3rem; bottom: 1.1rem; }
+  .hero-caption { right: 0; bottom: -0.55rem; }
+  .promise-row { min-height: 62px; font-size: 0.56rem; }
+  .section-wrap { padding-inline: 1.1rem; }
+  .shop-tools { border-bottom: 0; }
+  .search-field { border-bottom: 1px solid #dfe5da; }
+  .filter-button { padding: 0.55rem 0.72rem; }
+  .product-grid { gap: 1.25rem 0.7rem; }
+  .product-image-wrap { border-radius: 8px; }
+  .product-label { top: 0.5rem; left: 0.5rem; padding: 0.3rem 0.48rem; font-size: 0.5rem; }
+  .product-info { gap: 0.3rem; padding-top: 0.65rem; }
+  .product-info h3 { font-size: 0.74rem; }
+  .quote-band { min-height: 220px; }
+  .journal-image-link { border-radius: 8px; }
+  .instagram-banner { border-radius: 10px; }
 }
