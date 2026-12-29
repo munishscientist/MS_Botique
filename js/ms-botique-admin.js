@@ -13,6 +13,9 @@ const editorTitle = document.querySelector("#editor-title");
 const editorStatus = document.querySelector("#editor-status");
 const saveButton = document.querySelector("#save-item");
 const cancelEditButton = document.querySelector("#cancel-edit");
+const settingsForm = document.querySelector("#settings-form");
+const settingsStatus = document.querySelector("#settings-status");
+const settingsSaveButton = document.querySelector("#save-settings");
 const csrfToken = { value: "" };
 let items = [];
 let activeFilter = "all";
@@ -44,6 +47,7 @@ function showDashboard(token) {
   loginPanel.hidden = true;
   dashboard.hidden = false;
   loadItems();
+  loadSettings();
 }
 
 async function checkSession() {
@@ -99,6 +103,53 @@ async function loadItems() {
     setAdminStatus(inventoryStatus, `${error.message} Refresh the page or sign in again.`);
   }
 }
+
+const settingsFields = [
+  "heroTitle",
+  "heroAccent",
+  "heroDescription",
+  "contactPhone",
+  "contactWhatsApp",
+  "contactEmail",
+  "contactLocation",
+];
+
+async function loadSettings() {
+  setAdminStatus(settingsStatus, "Loading homepage and contact details…");
+  try {
+    const payload = await apiRequest("/api/admin/ms-botique/settings");
+    if (!payload.settings || typeof payload.settings !== "object") {
+      throw new Error("The storefront settings response was incomplete.");
+    }
+    settingsFields.forEach(name => {
+      settingsForm.elements.namedItem(name).value = payload.settings[name] || "";
+    });
+    setAdminStatus(settingsStatus, "");
+  } catch (error) {
+    console.error("MS_Botique storefront settings could not be loaded.", error);
+    setAdminStatus(settingsStatus, `${error.message} Refresh the page or sign in again.`);
+  }
+}
+
+settingsForm.addEventListener("submit", async event => {
+  event.preventDefault();
+  settingsSaveButton.disabled = true;
+  setAdminStatus(settingsStatus, "Saving your homepage and contact details…");
+  const data = new FormData(settingsForm);
+  const settings = Object.fromEntries(settingsFields.map(name => [name, data.get(name)]));
+  try {
+    await apiRequest("/api/admin/ms-botique/settings", {
+      method: "PUT",
+      body: JSON.stringify(settings),
+    });
+    setAdminStatus(settingsStatus, "Saved. Your public storefront has been updated.");
+  } catch (error) {
+    console.error("MS_Botique storefront settings could not be saved.", error);
+    setAdminStatus(settingsStatus, error.message);
+  } finally {
+    settingsSaveButton.disabled = false;
+  }
+});
 
 function renderItems() {
   const visibleItems = activeFilter === "all" ? items : items.filter(item => item.kind === activeFilter);

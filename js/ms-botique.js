@@ -20,6 +20,7 @@ const bagItems = document.querySelector("#bag-items");
 const bagEmpty = document.querySelector("#bag-empty");
 const bagStatus = document.querySelector("#bag-status");
 const bagOrderLink = document.querySelector("#bag-order-link");
+const footerContact = document.querySelector("#footer-contact");
 const bagStorageKey = "ms-botique-bag";
 let products = [];
 let currentFilter = "All";
@@ -67,6 +68,39 @@ function makeInstagramLink(label, className = "") {
 
 function setCatalogStatus(message) {
   catalogStatus.replaceChildren(document.createTextNode(message));
+}
+
+function renderStoreSettings(settings) {
+  if (!settings || typeof settings !== "object") return;
+  document.querySelector("#hero-title-main").textContent = settings.heroTitle || "";
+  document.querySelector("#hero-title-accent").textContent = settings.heroAccent || "";
+  document.querySelector("#hero-description").textContent = settings.heroDescription || "";
+
+  footerContact.replaceChildren();
+  const phone = settings.contactPhone || "";
+  const whatsapp = settings.contactWhatsApp || "";
+  const email = settings.contactEmail || "";
+  const location = settings.contactLocation || "";
+
+  if (phone) {
+    const link = element("a", "", `Call ${phone}`);
+    link.href = `tel:${phone.replace(/[^\d+]/g, "")}`;
+    footerContact.append(link);
+  }
+  if (whatsapp) {
+    const link = element("a", "", `WhatsApp ${whatsapp}`);
+    link.href = `https://wa.me/${whatsapp.replace(/\D/g, "")}`;
+    link.target = "_blank";
+    link.rel = "noopener noreferrer";
+    footerContact.append(link);
+  }
+  if (email) {
+    const link = element("a", "", email);
+    link.href = `mailto:${email}`;
+    footerContact.append(link);
+  }
+  if (location) footerContact.append(element("span", "", location));
+  footerContact.hidden = footerContact.childElementCount === 0;
 }
 
 function renderFilters() {
@@ -255,6 +289,7 @@ async function loadStore() {
     if (!response.ok) throw new Error(`The storefront returned ${response.status}.`);
     const payload = await response.json();
     if (!Array.isArray(payload.items)) throw new Error("The storefront response was incomplete.");
+    renderStoreSettings(payload.settings);
     products = payload.items.filter(item => item.kind === "product");
     const posts = payload.items.filter(item => item.kind === "post");
     sampleNotice.hidden = !payload.items.some(item => item.isSample);

@@ -26,7 +26,22 @@
     </section>
 
     <section id="admin-dashboard" hidden>
-      <div class="admin-title-row"><div><p class="eyebrow">YOUR LITTLE CORNER OF THE INTERNET</p><h1>Store admin</h1><p>Update your pieces, prices, photos, and published posts.</p></div><button class="button button-outline" id="admin-logout" type="button">Sign out</button></div>
+      <div class="admin-title-row"><div><p class="eyebrow">YOUR LITTLE CORNER OF THE INTERNET</p><h1>Store admin</h1><p>Update your storefront message, contact details, pieces, prices, photos, and posts.</p></div><button class="button button-outline" id="admin-logout" type="button">Sign out</button></div>
+      <section class="settings-panel card-panel" aria-labelledby="settings-title">
+        <div class="editor-heading"><div><p class="eyebrow">YOUR STOREFRONT</p><h2 id="settings-title">Homepage &amp; contact details</h2></div></div>
+        <form id="settings-form" class="settings-form">
+          <label for="setting-hero-title">Hero heading, first line</label><input id="setting-hero-title" name="heroTitle" maxlength="90" required>
+          <label for="setting-hero-accent">Hero heading, second line</label><input id="setting-hero-accent" name="heroAccent" maxlength="90" required>
+          <label for="setting-hero-description">Introductory message</label><textarea id="setting-hero-description" name="heroDescription" rows="3" maxlength="500" required></textarea>
+          <div class="settings-divider"><p class="eyebrow">CONTACT (OPTIONAL)</p><p>Only the details you fill in will appear on your public website.</p></div>
+          <label for="setting-contact-phone">Phone number</label><input id="setting-contact-phone" name="contactPhone" type="tel" maxlength="40" autocomplete="tel" placeholder="+91 98765 43210">
+          <label for="setting-contact-whatsapp">WhatsApp number</label><input id="setting-contact-whatsapp" name="contactWhatsApp" type="tel" maxlength="40" autocomplete="tel" placeholder="+91 98765 43210">
+          <label for="setting-contact-email">Email address</label><input id="setting-contact-email" name="contactEmail" type="email" maxlength="254" autocomplete="email" placeholder="hello@example.com">
+          <label for="setting-contact-location">Location or service area</label><input id="setting-contact-location" name="contactLocation" maxlength="160" placeholder="City, area, or delivery region">
+          <div class="editor-actions"><button class="button button-dark" id="save-settings" type="submit">Save homepage &amp; contact <span aria-hidden="true">→</span></button></div>
+          <p class="admin-status" id="settings-status" role="status" aria-live="polite"></p>
+        </form>
+      </section>
       <div class="admin-layout">
         <section class="admin-editor card-panel" aria-labelledby="editor-title">
           <div class="editor-heading"><div><p class="eyebrow">MAKE IT YOURS</p><h2 id="editor-title">Add a piece</h2></div><button class="text-button" id="editor-reset" type="button">+ New item</button></div>

@@ -54,6 +54,24 @@ def booking_connection():
             updated_at TEXT NOT NULL
         )
     """)
+    connection.execute("""
+        CREATE TABLE IF NOT EXISTS ms_botique_settings (
+            setting_key TEXT PRIMARY KEY,
+            setting_value TEXT NOT NULL
+        )
+    """)
+    connection.executemany(
+        """INSERT OR IGNORE INTO ms_botique_settings
+           (setting_key, setting_value) VALUES (?, ?)""",
+        [
+            ("hero_title", "Small things."),
+            ("hero_accent", "Big feel-good energy."),
+            (
+                "hero_description",
+                "Organic mehndi cones and pretty clips, colourful bangles, and leafy little indoor plants—small joys for festive hands and cosy corners.",
+            ),
+        ],
+    )
     if not table_exists:
         seed_timestamp = datetime.now(timezone.utc).isoformat()
         sample_items = [

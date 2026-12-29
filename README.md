@@ -30,6 +30,9 @@ Product entries include INR pricing and an optional original price. Photos can
 use HTTPS image links or the supplied local MS_Botique artwork. Admin changes
 are saved in the website database behind same-origin and CSRF protections.
 Journal posts are storefront content and do not publish to or edit Instagram.
+The Homepage & contact details panel updates the public hero heading and
+description, plus optional phone, WhatsApp, email, and location details. Contact
+fields are blank by default and only appear publicly after the owner fills them in.
 
 The starting product prices and social captions are clearly labeled sample
 content. Replace them with confirmed catalogue details before promoting the

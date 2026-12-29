@@ -7,6 +7,26 @@ from flask import jsonify, request
 
 
 def register_ms_botique(app, booking_connection, require_admin):
+    setting_keys = {
+        "heroTitle": "hero_title",
+        "heroAccent": "hero_accent",
+        "heroDescription": "hero_description",
+        "contactPhone": "contact_phone",
+        "contactWhatsApp": "contact_whatsapp",
+        "contactEmail": "contact_email",
+        "contactLocation": "contact_location",
+    }
+
+    def store_settings():
+        connection = booking_connection()
+        try:
+            values = dict(connection.execute(
+                "SELECT setting_key, setting_value FROM ms_botique_settings"
+            ).fetchall())
+            return {name: values.get(key, "") for name, key in setting_keys.items()}
+        finally:
+            connection.close()
+
     def item_payload(row):
         return {
             "id": row["id"],
@@ -126,9 +146,75 @@ def register_ms_botique(app, booking_connection, require_admin):
 
     @app.get("/api/ms-botique/items")
     def get_ms_botique_items():
-        response = jsonify({"items": list_items(published_only=True)})
+        response = jsonify({
+            "items": list_items(published_only=True),
+            "settings": store_settings(),
+        })
         response.headers["Cache-Control"] = "no-store"
         return response
+
+    @app.get("/api/admin/ms-botique/settings")
+    def get_admin_ms_botique_settings():
+        denied = require_admin()
+        if denied:
+            return denied
+        response = jsonify({"settings": store_settings()})
+        response.headers["Cache-Control"] = "no-store"
+        return response
+
+    @app.put("/api/admin/ms-botique/settings")
+    def update_admin_ms_botique_settings():
+        denied = require_admin()
+        if denied:
+            return denied
+        payload = request.get_json(silent=True)
+        if not isinstance(payload, dict):
+            return jsonify({"error": "Submit the storefront settings as a JSON object."}), 400
+
+        limits = {
+            "heroTitle": 90,
+            "heroAccent": 90,
+            "heroDescription": 500,
+            "contactPhone": 40,
+            "contactWhatsApp": 40,
+            "contactEmail": 254,
+            "contactLocation": 160,
+        }
+        fields = {}
+        for name, maximum in limits.items():
+            value = payload.get(name)
+            if not isinstance(value, str) or len(value.strip()) > maximum:
+                return jsonify({"error": f"{name} must be {maximum} characters or fewer."}), 400
+            value = value.strip()
+            if name in {"heroTitle", "heroAccent", "heroDescription"} and not value:
+                return jsonify({"error": f"{name} cannot be empty."}), 400
+            if name in {"contactPhone", "contactWhatsApp"} and value and not re.fullmatch(
+                r"\+?[0-9().\-\s]+", value
+            ):
+                return jsonify({"error": f"{name} can only contain phone number characters."}), 400
+            if name in {"contactPhone", "contactWhatsApp"} and value and not any(
+                character.isdigit() for character in value
+            ):
+                return jsonify({"error": f"{name} must include a phone number."}), 400
+            if name == "contactEmail" and value and not re.fullmatch(
+                r"[^@\s]+@[^@\s]+\.[^@\s]+", value
+            ):
+                return jsonify({"error": "Enter a valid contact email address."}), 400
+            fields[name] = value
+
+        connection = booking_connection()
+        try:
+            connection.executemany(
+                """INSERT INTO ms_botique_settings (setting_key, setting_value)
+                   VALUES (?, ?)
+                   ON CONFLICT(setting_key) DO UPDATE SET
+                       setting_value = excluded.setting_value""",
+                [(setting_keys[name], value) for name, value in fields.items()],
+            )
+            connection.commit()
+        finally:
+            connection.close()
+        return jsonify({"settings": fields})
 
     @app.get("/api/admin/ms-botique/items")
     def get_admin_ms_botique_items():

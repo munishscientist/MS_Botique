@@ -126,6 +126,47 @@ class StoreApiTests(unittest.TestCase):
             404,
         )
 
+    def test_admin_can_update_homepage_and_optional_contact_settings(self):
+        public_settings = self.client.get("/api/ms-botique/items").get_json()["settings"]
+        self.assertEqual(public_settings["heroTitle"], "Small things.")
+        self.assertEqual(public_settings["heroAccent"], "Big feel-good energy.")
+        self.assertEqual(public_settings["contactPhone"], "")
+        self.assertEqual(
+            self.client.get("/api/admin/ms-botique/settings").status_code, 401
+        )
+        self.assertEqual(self.sign_in().status_code, 200)
+
+        settings = {
+            "heroTitle": "Little joys.",
+            "heroAccent": "Made just for you.",
+            "heroDescription": "Mehndi, bangles, clips, and plants.",
+            "contactPhone": "+91 98765 43210",
+            "contactWhatsApp": "+91 98765 43210",
+            "contactEmail": "hello@example.com",
+            "contactLocation": "Bengaluru",
+        }
+        updated = self.client.put(
+            "/api/admin/ms-botique/settings",
+            json=settings,
+            headers=self.admin_headers(),
+        )
+        self.assertEqual(updated.status_code, 200)
+        self.assertEqual(updated.get_json()["settings"], settings)
+        self.assertEqual(
+            self.client.get("/api/ms-botique/items").get_json()["settings"], settings
+        )
+
+        invalid = dict(settings, contactEmail="not-an-email")
+        response = self.client.put(
+            "/api/admin/ms-botique/settings",
+            json=invalid,
+            headers=self.admin_headers(),
+        )
+        self.assertEqual(response.status_code, 400)
+        self.assertEqual(
+            self.client.get("/api/ms-botique/items").get_json()["settings"], settings
+        )
+
     def test_admin_can_create_a_post_and_remove_every_item(self):
         self.assertEqual(self.sign_in().status_code, 200)
         post = {
